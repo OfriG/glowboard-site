@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowboard</title>
+<meta name="claude:search" content="Website for Glowboard, a social vision board app where goal photos start grey and regain their color as steps are completed. Includes the app's privacy policy and terms of use on one page with section links. Bold rose and near-black design with a collage board illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a0e);--ink:light-dark(#1b0a12,#f7eef2);--mute:light-dark(#6b5560,#b9a6ae);--rose:#ff3d7f;--deep:#1b0a12;--line:light-dark(#f0e1e7,#2a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Unbounded,sans-serif;font-size:19px;margin-inline-end:auto}
+nav b span{color:var(--rose)}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--rose)}
+</style>
+<nav><div class="wrap"><b>Glow<span>board</span></b><a href="#top">App</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--rose);color:var(--deep)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+.hero p{font-size:18px;max-width:34em;margin:0 0 1em}
+.hero small{font-size:14px;font-weight:600}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--deep);padding:12px;border-radius:22px;transform:rotate(-2deg);box-shadow:0 30px 60px -20px rgba(27,10,18,.55)}
+.board div{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:13px;font-weight:600}
+.board div.g{filter:grayscale(1) brightness(.85)}
+.board div i{position:absolute;inset:auto 8px 8px auto;width:30px;height:30px;border-radius:50%;background:conic-gradient(#fff var(--p),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.board{max-width:420px;margin-inline:auto}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>Your goals, in full color.</h1>
+<p>Glowboard is a social vision board. Each goal is a photo on your board. It starts grey and gets its color back as you finish steps. Friends follow along, cheer you on, and can set a memo to check in on the due date.</p>
+<small>Coming soon to iPhone and Android. English and עברית.</small>
+</div>
+<div class="board" id="board" aria-label="Example vision board: goal photos turn from grey to color as progress grows"></div>
+</div></header>
+
+<style>
+.how{padding-block:clamp(40px,6vw,72px)}
+.how h2{font-size:clamp(26px,3.4vw,38px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:24px}
+.steps div{border-top:4px solid var(--rose);padding-top:14px}
+.steps h3{font-size:18px}
+.steps p{margin:0;color:var(--mute)}
+</style>
+<section class="how wrap">
+<h2>How it works</h2>
+<div class="steps" id="steps"></div>
+</section>
+
+<style>
+.legal{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,72px)}
+.legal .wrap{max-width:820px}
+.legal h2{font-size:clamp(26px,3.4vw,38px)}
+.legal h3{font-size:18px;margin-top:1.8em}
+.legal .meta{color:var(--mute);font-size:14px}
+.legal ul{padding-inline-start:1.2em}
+.legal li{margin:.35em 0}
+</style>
+<section class="legal" id="privacy"><div class="wrap">
+<h2>Privacy policy</h2>
+<p class="meta">Last updated: 14 December 2026</p>
+<p>This policy explains what information the Glowboard app (“Glowboard”, “we”) collects, how we use it, and the choices you have.</p>
+
+<h3>Information you give us</h3>
+<ul>
+<li><b>Account:</b> your email address, or the name and email shared by Sign in with Apple or Google, and the username, display name, bio and profile photo you choose.</li>
+<li><b>Goals and content:</b> goals, steps, due dates, outcomes, photos, posts, reels, stories, comments, cheers, memos and the private notes you add to memos.</li>
+<li><b>Messages:</b> direct messages and the posts or goals you share in them.</li>
+<li><b>Social activity:</b> who you follow, follow requests, close friends, blocks, mutes and reports you file.</li>
+<li><b>Settings:</b> language, account privacy, board layout and notification preferences.</li>
+</ul>
+
+<h3>Information we receive automatically</h3>
+<ul>
+<li>A push notification token for your device, if you allow notifications.</li>
+<li>Basic technical logs kept by our hosting provider to run and secure the service.</li>
+<li>Subscription status (active, product, expiry) from Apple or Google through RevenueCat. We never see your card or payment details.</li>
+</ul>
+
+<h3>Connected services</h3>
+<ul>
+<li><b>Pinterest:</b> if you connect Pinterest, we use access granted by you to show your own boards and pins so you can import them as goal images, and to create pins on your own boards when you choose to share. We do not access other people's pins or boards. You can disconnect at any time.</li>
+<li><b>Instagram, TikTok and others:</b> when you tap share, the image or video is handed to that app on your device. We do not receive data back from those services.</li>
+<li><b>Goal coach:</b> the coach runs on your device where available, or opens Claude or ChatGPT in their own app at your request. Anything you type there is handled under that provider's terms.</li>
+</ul>
+
+<h3>How we use information</h3>
+<ul>
+<li>To run Glowboard: show your board and progress, deliver posts, stories and messages, and send reminders and memos.</li>
+<li>To manage your free month and subscription.</li>
+<li>To keep the community safe: review reports, enforce blocks and remove content that breaks our rules.</li>
+<li>To fix problems and improve the app.</li>
+</ul>
+<p>We do not sell your personal information, and we do not use it for third-party advertising.</p>
+
+<h3>Who can see your content</h3>
+<p>Accounts are public by default, and you can make yours private. Goals, posts and stories are shown to the audience you choose (followers, close friends or only you). Memo notes are visible only to the person who wrote them; the goal owner sees only how many people set a memo. Blocked accounts cannot see your content.</p>
+
+<h3>Service providers</h3>
+<p>We share information only with providers that help us run the app: Supabase (database, storage and sign-in, hosted in the European Union), RevenueCat (subscriptions), Apple and Google (sign-in, purchases and push notifications), Expo (push notification delivery) and Pinterest (only if you connect it). We may also disclose information if the law requires it.</p>
+
+<h3>Keeping and deleting your data</h3>
+<p>We keep your information while your account is active. Stories disappear after 24 hours unless you keep them as a highlight. You can delete posts, goals and messages you sent at any time. To delete your account and its data, contact us (see below); we delete it within 30 days, except where the law requires us to keep something longer.</p>
+
+<h3>Your rights</h3>
+<p>You can ask to access, correct, export or delete your personal information, or object to how we use it. Contact us and we will answer within 30 days.</p>
+
+<h3>Children</h3>
+<p>Glowboard is not meant for children under 13, and we do not knowingly collect information from them. If you believe a child has an account, contact us and we will remove it.</p>
+
+<h3>Security</h3>
+<p>Data is sent over encrypted connections, and database rules limit each person to the content they are allowed to see. No service is perfectly secure, so please use a strong sign-in.</p>
+
+<h3>Changes</h3>
+<p>If we change this policy in a meaningful way, we will tell you in the app before the change takes effect.</p>
+</div></section>
+
+<section class="legal" id="terms"><div class="wrap">
+<h2>Terms of use</h2>
+<p class="meta">Last updated: 14 December 2026</p>
+
+<h3>Using Glowboard</h3>
+<p>You must be at least 13 to use Glowboard. Keep your sign-in secure, and you are responsible for activity on your account.</p>
+
+<h3>Your content</h3>
+<p>You own what you post. You give Glowboard permission to store and display it to the audience you choose, only so we can run the service. Post only content you have the right to share.</p>
+
+<h3>Community rules</h3>
+<ul>
+<li>No harassment, bullying, hate, threats or sexual content involving minors.</li>
+<li>No spam, scams or impersonation.</li>
+<li>No content that is illegal or infringes someone else's rights.</li>
+</ul>
+<p>You can report or block anyone. We review reports and may remove content or suspend accounts that break these rules.</p>
+
+<h3>Glowboard+ and the free month</h3>
+<p>New accounts get one month of Glowboard+ free, with no payment details needed. After that you can stay on the free plan or subscribe to Glowboard+ monthly or yearly. Subscriptions are billed through the App Store or Google Play, renew automatically until you cancel, and are managed and cancelled in your store account settings. Refunds follow Apple's or Google's policies.</p>
+
+<h3>Ending your account</h3>
+<p>You can stop using Glowboard and ask us to delete your account at any time. We may suspend or close accounts that break these terms.</p>
+
+<h3>Disclaimer</h3>
+<p>Glowboard helps you track goals; it does not guarantee results. The app is provided “as is”, and to the extent the law allows, we are not liable for indirect or consequential losses.</p>
+
+<h3>Law</h3>
+<p>These terms are governed by the laws of the State of Israel. If we change them in a meaningful way, we will tell you in the app.</p>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#fff;padding-block:40px}
+footer h2{font-size:24px}
+footer p{margin:.3em 0;color:#e8d6de}
+footer a{color:var(--rose);font-weight:600}
+</style>
+<footer id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p>Questions about privacy, your data, deleting your account or these terms: <a href="mailto:vouchcontact@gmail.com" id="mail">vouchcontact@gmail.com</a></p>
+<p>© 2026 Glowboard</p>
+</div></footer>
+
+<script>
+{
+const goals=[["Run a half marathon",100,"#ff7a59,#ffb199"],["Trip to Lisbon",65,"#2bb3c0,#9be7e9"],["Save for a car",30,"#6a4cff,#b8a6ff"],["Learn guitar",0,"#c0392b,#f39c8f"],["New studio",80,"#f6c445,#ffe7a1"],["Read 24 books",45,"#2e8b57,#9fe3b8"],["Ceramics class",15,"#d35d9b,#f7b6d6"],["Morning routine",100,"#ff3d7f,#ffb3cb"],["Speak Spanish",55,"#1e6fd9,#9cc4ff"]];
+document.getElementById('board').innerHTML=goals.map(([t,p,c])=>`<div class="${p<50?'g':''}" style="background:linear-gradient(150deg,${c})"><span>${t}</span><i style="--p:${p}%"></i></div>`).join('');
+const steps=[["Pin your goals","Pick a board layout and add each goal as a photo, from your camera roll or your own Pinterest boards."],["Break them into steps","Every finished step brings back more of the photo's color, until the whole goal glows."],["Share the journey","Post progress in stories and reels, and friends cheer you on."],["Get checked on","Followers can set a memo for your due date to ask if you made it."]];
+document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
