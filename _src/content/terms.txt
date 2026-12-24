@@ -1,0 +1,30 @@
+<section class="legal" id="terms"><div class="wrap">
+<h2>Terms of use</h2>
+<p class="meta">Last updated: 14 December 2026</p>
+
+<h3>Using Glowboard</h3>
+<p>You must be at least 13 to use Glowboard. Keep your sign-in secure, and you are responsible for activity on your account.</p>
+
+<h3>Your content</h3>
+<p>You own what you post. You give Glowboard permission to store and display it to the audience you choose, only so we can run the service. Post only content you have the right to share.</p>
+
+<h3>Community rules</h3>
+<ul>
+<li>No harassment, bullying, hate, threats or sexual content involving minors.</li>
+<li>No spam, scams or impersonation.</li>
+<li>No content that is illegal or infringes someone else's rights.</li>
+</ul>
+<p>You can report or block anyone. We review reports and may remove content or suspend accounts that break these rules.</p>
+
+<h3>Glowboard+ and the free month</h3>
+<p>New accounts get one month of Glowboard+ free, with no payment details needed. After that you can stay on the free plan or subscribe to Glowboard+ monthly or yearly. Subscriptions are billed through the App Store or Google Play, renew automatically until you cancel, and are managed and cancelled in your store account settings. Refunds follow Apple's or Google's policies.</p>
+
+<h3>Ending your account</h3>
+<p>You can stop using Glowboard and ask us to delete your account at any time. We may suspend or close accounts that break these terms.</p>
+
+<h3>Disclaimer</h3>
+<p>Glowboard helps you track goals; it does not guarantee results. The app is provided “as is”, and to the extent the law allows, we are not liable for indirect or consequential losses.</p>
+
+<h3>Law</h3>
+<p>These terms are governed by the laws of the State of Israel. If we change them in a meaningful way, we will tell you in the app.</p>
+</div></section>
