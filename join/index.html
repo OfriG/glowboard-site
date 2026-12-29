@@ -30,9 +30,9 @@ a:focus-visible{outline:2px solid #F3D3A5;outline-offset:3px}
 <main>
   <p class="brand" dir="ltr" style="text-align:start">Glowboard</p>
   <h1 id="title">הזמנה ללוח משותף</h1>
-  <p id="lead">אם Glowboard כבר בטלפון, פותחים את ההזמנה באפליקציה. אם לא, מתקינים וחוזרים לקישור הזה.</p>
+  <p id="lead">אם Glowboard כבר בטלפון, פותחים את ההזמנה באפליקציה. אם אין אפליקציה, או שמופיעה שגיאה, מתקינים או מעדכנים לגרסה האחרונה וחוזרים לקישור הזה.</p>
   <a class="b" id="open" href="#">פתיחת ההזמנה באפליקציה</a>
-  <a class="b g" id="ios" href="https://apps.apple.com/il/app/id6846970925">התקנה מה-App Store</a>
+  <a class="b g" id="ios" href="https://apps.apple.com/il/app/id6846970925">התקנה או עדכון ב-App Store</a>
   <a class="b g" id="other" href="../">לאתר של Glowboard</a>
   <div class="code" id="codeBox"><span id="codeLabel">או מקלידים את הקוד באפליקציה, ב„לוח משותף”:</span><b id="code"></b></div>
 </main>
@@ -50,9 +50,9 @@ a:focus-visible{outline:2px solid #F3D3A5;outline-offset:3px}
     document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
     document.title = 'Shared board invite · Glowboard';
     $('title').textContent = 'You’re invited to a shared board';
-    $('lead').textContent = 'If you have Glowboard, open the invite in the app. If not, install it and come back to this link.';
+    $('lead').textContent = 'If you have Glowboard, open the invite in the app. If you don’t have it, or you see an error, install or update it and come back to this link.';
     $('open').textContent = 'Open the invite in the app';
-    $('ios').textContent = 'Get it on the App Store';
+    $('ios').textContent = 'Get or update it on the App Store';
     $('other').textContent = 'Glowboard website';
     $('codeLabel').textContent = 'Or type this code in the app, under “Shared board”:';
   }
