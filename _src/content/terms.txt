@@ -1,6 +1,6 @@
 <section class="legal" id="terms"><div class="wrap">
 <h2>Terms of use</h2>
-<p class="meta">Last updated: 29 December 2026</p>
+<p class="meta">Last updated: 1 January 2027</p>
 
 <h3>Using Glowboard</h3>
 <p>You must be at least 13 to use Glowboard. Keep your sign-in secure, and you are responsible for activity on your account.</p>
@@ -20,7 +20,7 @@
 <p>All features of Glowboard are currently free, and the app does not sell subscriptions. If we add paid features later, we will tell you in the app first, and you will not be charged unless you choose to buy. If you bought a Glowboard+ subscription in an earlier version, you can manage or cancel it in your App Store or Google Play account settings. Refunds follow Apple's or Google's policies.</p>
 
 <h3>Ending your account</h3>
-<p>You can stop using Glowboard and ask us to delete your account at any time. We may suspend or close accounts that break these terms.</p>
+<p>You can stop using Glowboard and delete your account in the app's Settings at any time. We may suspend or close accounts that break these terms.</p>
 
 <h3>Disclaimer</h3>
 <p>Glowboard helps you track goals; it does not guarantee results. The app is provided “as is”, and to the extent the law allows, we are not liable for indirect or consequential losses.</p>
