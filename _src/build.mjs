@@ -19,7 +19,7 @@ const size = { santorini: [1000, 755], beach: [600, 399], paris: [600, 399], yog
 const img = (n, r, lazy = true) => `<img src="${r}assets/${n}.webp" alt="${alt[n]}" width="${size[n][0]}" height="${size[n][1]}"${lazy ? ' loading="lazy"' : ''}>`;
 const tile = (t, r) => t.startsWith('w:') ? `<div class="tile word k ${t.split(':')[1]}">${t.split(':')[2]}</div>` : `<div class="tile">${img(t, r, false)}</div>`;
 
-function page({ path, title, desc, body, lang = 'he', extra = '', type = 'website', alts = '', index = true }) {
+function page({ path, title, desc, body, lang = 'he', extra = '', type = 'website', alts = '', index = true, other }) {
   const r = path.includes('/') ? '../' : '', he = lang === 'he', url = BASE + path.replace(/(^|\/)index\.html$/, '$1');
   const store = he ? STORE : STORE_EN;
   return `<!DOCTYPE html>
@@ -49,11 +49,11 @@ ${extra}
 </head>
 <body>
 <nav class="nav"><div class="w"><a class="logo" href="${r}${he ? '' : 'en/'}index.html" dir="ltr"><img src="${r}assets/icon-180.png" alt="" width="34" height="34">Glowboard</a>${he
-    ? `<a class="opt" href="${r}index.html#how">איך זה עובד</a><a href="${r}blog/index.html">בלוג</a><a class="opt" href="${r}en/index.html" lang="en">English</a><a class="btn" href="${store}">הורדה</a>`
-    : `<a href="${r}index.html" lang="he">עברית</a><a class="btn" href="${store}">Download</a>`}</div></nav>
+    ? `<a class="opt" href="${r}index.html#how">איך זה עובד</a><a href="${r}blog/index.html">בלוג</a><a${other ? '' : ' class="opt"'} href="${r}${other || 'en/index.html'}" lang="en">English</a><a class="btn" href="${store}">הורדה</a>`
+    : `<a href="${r}${other || 'index.html'}" lang="he">עברית</a><a class="btn" href="${store}">Download</a>`}</div></nav>
 ${body}
 <footer class="foot"><div class="w"><span class="logo" dir="ltr"><img src="${r}assets/icon-180.png" alt="" width="34" height="34" loading="lazy">Glowboard</span>${he
-    ? `<a href="${r}blog/index.html">בלוג</a><a href="${r}privacy.html">פרטיות</a><a href="${r}terms.html">תנאי שימוש</a>`
+    ? `<a href="${r}blog/index.html">בלוג</a><a href="${r}he/privacy.html">פרטיות</a><a href="${r}he/terms.html">תנאי שימוש</a>`
     : `<a href="${r}privacy.html">Privacy</a><a href="${r}terms.html">Terms</a>`}<a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a><span>© 2026 Ofri Gross</span></div></footer>
 </body>
 </html>
@@ -138,10 +138,18 @@ for (const p of posts) {
   }));
 }
 
-/* ---- legal: text is copied as it was on the old site ---- */
-for (const [f, title, desc] of [['privacy', 'Privacy policy | Glowboard', 'What information the Glowboard app collects, how it is used, and your choices.'], ['terms', 'Terms of use | Glowboard', 'The terms for using the Glowboard app.']]) {
-  const t = rd(join(src, 'content', f + '.txt'), 'utf8').replace(/<\/?section[^>]*>/g, '').replace(/<div class="wrap">|<\/div>/g, '').replace(/<h2>(.*?)<\/h2>/, '<h1 class="k" style="font-size:60px">$1</h1>').replace('class="meta"', '');
-  write(f + '.html', page({ path: f + '.html', title, desc, lang: 'en', body: `<main class="read legal"><article>${t}<p id="contact">Contact: <a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a></p></article></main>` }).replaceAll('href="en/index.html"', 'href="en/index.html"'));
+/* ---- legal: content/<name>.txt is English, content/<name>.he.txt its Hebrew translation: change both together.
+   English stays at privacy.html and terms.html, which the App Store listing and older app versions open. ---- */
+for (const [f, en, he] of [
+  ['privacy', ['Privacy policy | Glowboard', 'What information the Glowboard app collects, how it is used, and your choices.'], ['מדיניות פרטיות | Glowboard', 'איזה מידע אפליקציית Glowboard אוספת, איך משתמשים בו ומה אפשר לבחור.']],
+  ['terms', ['Terms of use | Glowboard', 'The terms for using the Glowboard app.'], ['תנאי שימוש | Glowboard', 'התנאים לשימוש באפליקציית Glowboard.']],
+]) {
+  const paths = { en: f + '.html', he: `he/${f}.html` };
+  const alts = `<link rel="alternate" hreflang="en" href="${BASE}${paths.en}"><link rel="alternate" hreflang="he" href="${BASE}${paths.he}">\n`;
+  for (const [lang, [title, desc]] of [['en', en], ['he', he]]) {
+    const t = rd(join(src, 'content', f + (lang === 'he' ? '.he' : '') + '.txt'), 'utf8').replace(/<\/?section[^>]*>/g, '').replace(/<div class="wrap">|<\/div>/g, '').replace(/<h2>(.*?)<\/h2>/, '<h1 class="k" style="font-size:60px">$1</h1>').replace('class="meta"', '');
+    write(paths[lang], page({ path: paths[lang], title, desc, lang, alts, other: paths[lang === 'he' ? 'en' : 'he'], body: `<main class="read legal"><article>${t}<p id="contact">${lang === 'he' ? 'ליצירת קשר' : 'Contact'}: <a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a></p></article></main>` }));
+  }
 }
 /* ---- "stop emails" link at the bottom of every email: unsubscribe.html?lang=he#<code>. Stops only after a tap, because mail scanners open links by themselves. ---- */
 const stopPage = page({ path: 'unsubscribe.html', title: 'Stop emails | Glowboard', desc: 'Stop emails from Glowboard.', lang: 'en', index: false, body: `<main class="band dark"><div class="w" id="stop">

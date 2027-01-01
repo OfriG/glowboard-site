@@ -45,6 +45,6 @@ for(const b of document.querySelectorAll('button.tile'))b.onclick=()=>{const on=
 const g=[...document.querySelector('.bingo').children],say=document.querySelector('.say-bingo'),L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 g.forEach((b,i)=>{if(i!==4)b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');say.textContent=L.some(l=>l.every(k=>k===4||g[k].getAttribute('aria-pressed')==='true'))?say.dataset.win:''}});
 }</script>
-<footer class="foot"><div class="w"><span class="logo" dir="ltr"><img src="assets/icon-180.png" alt="" width="34" height="34" loading="lazy">Glowboard</span><a href="blog/index.html">בלוג</a><a href="privacy.html">פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a><span>© 2026 Ofri Gross</span></div></footer>
+<footer class="foot"><div class="w"><span class="logo" dir="ltr"><img src="assets/icon-180.png" alt="" width="34" height="34" loading="lazy">Glowboard</span><a href="blog/index.html">בלוג</a><a href="he/privacy.html">פרטיות</a><a href="he/terms.html">תנאי שימוש</a><a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a><span>© 2026 Ofri Gross</span></div></footer>
 </body>
 </html>
