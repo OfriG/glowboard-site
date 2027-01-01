@@ -1,1 +1,7 @@
-{ "base": "https://ofrig.github.io/glowboard-site/", "googleVerification": "P2COAetjgbpDVACko1tAInyOhjDG3qZN2eATOyJBp_U", "published": "2026-12-24" }
+{
+  "base": "https://ofrig.github.io/glowboard-site/",
+  "googleVerification": "P2COAetjgbpDVACko1tAInyOhjDG3qZN2eATOyJBp_U",
+  "published": "2026-12-24",
+  "supabaseUrl": "https://vvxkloiflcfjpkmyfeec.supabase.co",
+  "supabaseKey": "sb_publishable_ypCW4lXUxOziKVBJUYMkXg_mWGp7iwS"
+}

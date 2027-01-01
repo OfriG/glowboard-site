@@ -143,6 +143,42 @@ for (const [f, title, desc] of [['privacy', 'Privacy policy | Glowboard', 'What 
   const t = rd(join(src, 'content', f + '.txt'), 'utf8').replace(/<\/?section[^>]*>/g, '').replace(/<div class="wrap">|<\/div>/g, '').replace(/<h2>(.*?)<\/h2>/, '<h1 class="k" style="font-size:60px">$1</h1>').replace('class="meta"', '');
   write(f + '.html', page({ path: f + '.html', title, desc, lang: 'en', body: `<main class="read legal"><article>${t}<p id="contact">Contact: <a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a></p></article></main>` }).replaceAll('href="en/index.html"', 'href="en/index.html"'));
 }
+/* ---- "stop emails" link at the bottom of every email: unsubscribe.html?lang=he#<code>. Stops only after a tap, because mail scanners open links by themselves. ---- */
+const stopPage = page({ path: 'unsubscribe.html', title: 'Stop emails | Glowboard', desc: 'Stop emails from Glowboard.', lang: 'en', index: false, body: `<main class="band dark"><div class="w" id="stop">
+<h1 style="font-size:64px" data-t="title">Stop emails from Glowboard?</h1>
+<p class="sub" data-t="body">You won't get news, tips or offers by email any more. Your account and your board stay as they are.</p>
+<p><button class="btn" id="go" type="button" style="border:0;margin-top:22px;cursor:pointer" data-t="go">Stop the emails</button></p>
+<p class="sub" id="msg" role="status"></p>
+<noscript><p class="sub">Please write to vouchcontact@gmail.com and we will stop them.</p></noscript>
+</div></main>
+<script>
+{
+  const SB_URL = '${cfg.supabaseUrl}', SB_KEY = '${cfg.supabaseKey}';
+  const he = new URLSearchParams(location.search).get('lang') === 'he';
+  const T = he ? {
+    title: 'להפסיק את המיילים מ-Glowboard?', body: 'לא יגיעו יותר עדכונים, טיפים ומבצעים במייל. החשבון והלוח נשארים כמו שהם.', go: 'הפסקת המיילים',
+    wait: 'רגע…', doneTitle: 'המיילים הופסקו', done: 'אפשר לחזור ולקבל אותם בכל רגע בהגדרות האפליקציה.', bad: 'הקישור לא תקין. אפשר להפסיק את המיילים בהגדרות האפליקציה, או לכתוב ל-vouchcontact@gmail.com.', fail: 'זה לא הצליח. אפשר לנסות שוב בעוד רגע.'
+  } : {
+    wait: 'One moment…', doneTitle: 'Emails stopped', done: 'You can turn them back on at any time in the app\\'s Settings.', bad: 'This link isn\\'t valid. You can stop the emails in the app\\'s Settings, or write to vouchcontact@gmail.com.', fail: 'That didn\\'t work. Please try again in a moment.'
+  };
+  const box = document.getElementById('stop'), go = document.getElementById('go'), msg = document.getElementById('msg');
+  const part = n => box.querySelector('[data-t=' + n + ']');
+  if (he) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; for (const n of ['title', 'body', 'go']) part(n).textContent = T[n]; }
+  const code = location.hash.slice(1);
+  const bad = () => { go.style.display = 'none'; part('body').textContent = T.bad; msg.textContent = ''; };
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(code)) bad();
+  go.addEventListener('click', async () => {
+    go.disabled = true; msg.textContent = T.wait;
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/rpc/stop_emails', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+      if (!r.ok) throw new Error(String(r.status));
+      if (await r.json() !== true) return bad();
+      go.style.display = 'none'; part('title').textContent = T.doneTitle; part('body').textContent = T.done; msg.textContent = '';
+    } catch { go.disabled = false; msg.textContent = T.fail; }
+  });
+}
+</script>` });
+write('unsubscribe.html', stopPage);
 const nf = page({ path: '404.html', title: 'העמוד לא נמצא | Glowboard', desc: 'העמוד לא נמצא.', index: false, body: `<main class="band dark"><div class="w"><h1 style="font-size:80px">העמוד הזה לא על הלוח</h1><p class="sub"><a href="index.html">לדף הבית</a> או <a href="blog/index.html">למדריכים</a></p></div></main>` });
 write('404.html', nf.replace('<head>', `<head>\n<base href="${BASE}">`));
 

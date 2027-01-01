@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop emails | Glowboard</title>
+<meta name="claude:search" content="Stop emails from Glowboard.">
+<meta name="description" content="Stop emails from Glowboard.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ofrig.github.io/glowboard-site/unsubscribe.html">
+<meta name="apple-itunes-app" content="app-id=6846970925">
+<meta name="google-site-verification" content="P2COAetjgbpDVACko1tAInyOhjDG3qZN2eATOyJBp_U">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glowboard">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Stop emails | Glowboard">
+<meta property="og:description" content="Stop emails from Glowboard.">
+<meta property="og:url" content="https://ofrig.github.io/glowboard-site/unsubscribe.html">
+<meta property="og:image" content="https://ofrig.github.io/glowboard-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/karantina-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<nav class="nav"><div class="w"><a class="logo" href="en/index.html" dir="ltr"><img src="assets/icon-180.png" alt="" width="34" height="34">Glowboard</a><a href="index.html" lang="he">עברית</a><a class="btn" href="https://apps.apple.com/us/app/id6846970925">Download</a></div></nav>
+<main class="band dark"><div class="w" id="stop">
+<h1 style="font-size:64px" data-t="title">Stop emails from Glowboard?</h1>
+<p class="sub" data-t="body">You won't get news, tips or offers by email any more. Your account and your board stay as they are.</p>
+<p><button class="btn" id="go" type="button" style="border:0;margin-top:22px;cursor:pointer" data-t="go">Stop the emails</button></p>
+<p class="sub" id="msg" role="status"></p>
+<noscript><p class="sub">Please write to vouchcontact@gmail.com and we will stop them.</p></noscript>
+</div></main>
+<script>
+{
+  const SB_URL = 'https://vvxkloiflcfjpkmyfeec.supabase.co', SB_KEY = 'sb_publishable_ypCW4lXUxOziKVBJUYMkXg_mWGp7iwS';
+  const he = new URLSearchParams(location.search).get('lang') === 'he';
+  const T = he ? {
+    title: 'להפסיק את המיילים מ-Glowboard?', body: 'לא יגיעו יותר עדכונים, טיפים ומבצעים במייל. החשבון והלוח נשארים כמו שהם.', go: 'הפסקת המיילים',
+    wait: 'רגע…', doneTitle: 'המיילים הופסקו', done: 'אפשר לחזור ולקבל אותם בכל רגע בהגדרות האפליקציה.', bad: 'הקישור לא תקין. אפשר להפסיק את המיילים בהגדרות האפליקציה, או לכתוב ל-vouchcontact@gmail.com.', fail: 'זה לא הצליח. אפשר לנסות שוב בעוד רגע.'
+  } : {
+    wait: 'One moment…', doneTitle: 'Emails stopped', done: 'You can turn them back on at any time in the app\'s Settings.', bad: 'This link isn\'t valid. You can stop the emails in the app\'s Settings, or write to vouchcontact@gmail.com.', fail: 'That didn\'t work. Please try again in a moment.'
+  };
+  const box = document.getElementById('stop'), go = document.getElementById('go'), msg = document.getElementById('msg');
+  const part = n => box.querySelector('[data-t=' + n + ']');
+  if (he) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; for (const n of ['title', 'body', 'go']) part(n).textContent = T[n]; }
+  const code = location.hash.slice(1);
+  const bad = () => { go.style.display = 'none'; part('body').textContent = T.bad; msg.textContent = ''; };
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(code)) bad();
+  go.addEventListener('click', async () => {
+    go.disabled = true; msg.textContent = T.wait;
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/rpc/stop_emails', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+      if (!r.ok) throw new Error(String(r.status));
+      if (await r.json() !== true) return bad();
+      go.style.display = 'none'; part('title').textContent = T.doneTitle; part('body').textContent = T.done; msg.textContent = '';
+    } catch { go.disabled = false; msg.textContent = T.fail; }
+  });
+}
+</script>
+<footer class="foot"><div class="w"><span class="logo" dir="ltr"><img src="assets/icon-180.png" alt="" width="34" height="34" loading="lazy">Glowboard</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:vouchcontact@gmail.com">vouchcontact@gmail.com</a><span>© 2026 Ofri Gross</span></div></footer>
+</body>
+</html>
